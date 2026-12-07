@@ -11,7 +11,7 @@ window.SCHOOL_CONFIG = {
     namaAplikasi: "Absensi Guru Pro",
 
     // Bisa pakai link URL gambar atau file lokal "./logo.png" di folder GitHub yang sama
-    logoUrl: "./Logo TK Restu Ibu.png",",
+    logoUrl: "https://placehold.co/200x200/2563eb/ffffff?text=LOGO",
     contohNip: "Contoh: 001/RI/2026"",
 
     // 2. ID UNIK DATABASE
@@ -21,7 +21,7 @@ window.SCHOOL_CONFIG = {
 
     // 3. KEAMANAN ANTI-PEMBAJAKAN (Kunci Domain)
     // Ubah enableDomainLock menjadi true setelah di-upload ke GitHub Pages / Domain Sekolah
-    enableDomainLock: false,
+    enableDomainLock: true,
     allowedDomains: [
         "murymaruf83.github.io",
         "localhost",
