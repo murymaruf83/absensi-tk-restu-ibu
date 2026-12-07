@@ -11,7 +11,7 @@ window.SCHOOL_CONFIG = {
     namaAplikasi: "Absensi Guru Pro",
 
     // Bisa pakai link URL gambar atau file lokal "./logo.png" di folder GitHub yang sama
-    logoUrl: "https://placehold.co/200x200/2563eb/ffffff?text=LOGO",
+    logoUrl: "https://github.com/murymaruf83/absensi-tk-restu-ibu/blob/main/Logo%20TK%20Restu%20Ibu.png?raw=true",
     contohNip: "Contoh: 001/RI/2026"",
 
     // 2. ID UNIK DATABASE
