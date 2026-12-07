@@ -876,6 +876,26 @@
        </div>
     </div>
   </div>
+  
+    <!-- MODAL KONFIRMASI KELUAR SISTEM -->
+    <div class="fixed inset-0 z-[9999999] hidden flex items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4 transition-opacity" id="modal-konfirmasi-logout">
+        <div class="bg-white rounded-3xl w-full max-w-sm shadow-2xl overflow-hidden text-center border border-white">
+            <div class="bg-gradient-to-r from-rose-500 to-red-600 p-7 flex justify-center">
+                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-lg">
+                    <i class="fa-solid fa-right-from-bracket text-3xl text-rose-600"></i>
+                </div>
+            </div>
+            <div class="p-7 space-y-4">
+                <h3 class="text-xl font-black text-slate-800 tracking-tight" id="logout-modal-title">Apakah Admin yakin akan keluar?</h3>
+                <p class="text-xs text-slate-500 leading-relaxed">Sesi Anda akan diakhiri dan Anda perlu login kembali untuk mengakses sistem.</p>
+                <div class="flex gap-3 pt-3">
+                    <button class="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-sm transition" onclick="window.tutupModalLogout()" type="button">Batal</button>
+                    <button class="flex-1 py-3 bg-gradient-to-r from-rose-500 to-red-600 hover:from-rose-600 hover:to-red-700 text-white font-bold rounded-xl text-sm shadow-lg shadow-rose-500/30 transition" onclick="window.eksekusiLogout()" type="button">Ya, Keluar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+	
     <!-- SCRIPT UTAMA MODULE FIREBASE (SATU SCOPE AMAN) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -1550,7 +1570,25 @@ document.getElementById('set-batas-lembur').value = appSettings.batasLembur !== 
         };
       
         window.handleLogout = function() {
-            if(confirm("Yakin ingin keluar?")) { currentUserState = null; if(videoStream) videoStream.getTracks().forEach(t=>t.stop()); location.reload(); }
+            const titleEl = document.getElementById('logout-modal-title');
+            if (titleEl) {
+                titleEl.innerText = (currentUserState && currentUserState.role === 'admin')
+                    ? 'Apakah Admin yakin akan keluar?'
+                    : 'Apakah Anda yakin akan keluar?';
+            }
+            const modal = document.getElementById('modal-konfirmasi-logout');
+            if (modal) modal.classList.remove('hidden');
+        };
+
+        window.tutupModalLogout = function() {
+            const modal = document.getElementById('modal-konfirmasi-logout');
+            if (modal) modal.classList.add('hidden');
+        };
+
+        window.eksekusiLogout = function() {
+            currentUserState = null;
+            if (videoStream) videoStream.getTracks().forEach(t => t.stop());
+            location.reload();
         };
 
         // ==========================================
