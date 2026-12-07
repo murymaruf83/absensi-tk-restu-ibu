@@ -12,7 +12,7 @@ window.SCHOOL_CONFIG = {
 
     // Bisa pakai link URL gambar atau file lokal "./logo.png" di folder GitHub yang sama
     logoUrl: "./Logo TK Restu Ibu.png",
-    contohNip: "Contoh: 001/RI/2026"",
+    contohNip: "Contoh: 001/RI/2026",
 
     // 2. ID UNIK DATABASE
     // Wajib dibedakan tiap sekolah jika memakai 1 Firebase bersama
