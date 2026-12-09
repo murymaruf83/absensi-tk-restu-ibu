@@ -2053,9 +2053,9 @@ window.hapusTerpilih = async function() {
         grp.innerHTML = oriHtml;
         window.showToast("Sukses", `${cbs.length} data berhasil dihapus permanen!`);
         window.toggleDeleteMode(false);
-    } catch (e) {
+   } catch (e) {
         console.error("Gagal hapus terpilih:", e);
-        window.showToast("Gagal", "Terjadi kesalahan saat menghapus data.", "error");
+        window.showToast("Gagal", `Error: ${e.code || e.message}`, "error");
         grp.innerHTML = oriHtml;
     }
 };
